@@ -190,3 +190,4 @@ export const CheckoutModal = () => {
     </div>
   );
 };
+

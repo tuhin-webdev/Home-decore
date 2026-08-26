@@ -50,3 +50,4 @@ export const AboutUs = () => {
     </section>
   );
 };
+

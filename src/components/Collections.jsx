@@ -252,3 +252,4 @@ export const Collections = () => {
     </section>
   );
 };
+

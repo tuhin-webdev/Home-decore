@@ -85,3 +85,4 @@ export const initialProducts = [
     description: "Architectural Scandinavian pendant ceiling fixture turned from solid walnut wood with brushed brass fittings. Produces soft, warm ambient illumination for intimate dining."
   }
 ];
+

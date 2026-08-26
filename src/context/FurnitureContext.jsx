@@ -247,3 +247,4 @@ export const FurnitureProvider = ({ children }) => {
     </FurnitureContext.Provider>
   );
 };
+

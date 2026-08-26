@@ -185,3 +185,4 @@ export const ProductModal = () => {
     </div>
   );
 };
+

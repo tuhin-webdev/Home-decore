@@ -50,3 +50,4 @@ export const OrderSuccessModal = () => {
     </div>
   );
 };
+
