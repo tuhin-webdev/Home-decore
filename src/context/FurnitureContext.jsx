@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { initialProducts } from '../data/products';
+import { api } from '../services/api';
 
 const FurnitureContext = createContext();
 
@@ -19,6 +20,17 @@ export const FurnitureProvider = ({ children }) => {
     }
     return initialProducts;
   });
+
+  // Fetch live products from backend on mount
+  useEffect(() => {
+    const loadBackendProducts = async () => {
+      const liveData = await api.getProducts();
+      if (liveData && liveData.length > 0) {
+        setProducts(liveData);
+      }
+    };
+    loadBackendProducts();
+  }, []);
 
   // Cart State
   const [cart, setCart] = useState(() => {
@@ -66,8 +78,8 @@ export const FurnitureProvider = ({ children }) => {
     }, 3500);
   };
 
-  // Add Custom Product
-  const addProduct = (newProd) => {
+  // Add Custom Product (with Backend & Cloudinary support)
+  const addProduct = async (newProd) => {
     const productItem = {
       ...newProd,
       id: `prod-custom-${Date.now()}`,
@@ -81,10 +93,13 @@ export const FurnitureProvider = ({ children }) => {
 
     setProducts((prev) => [productItem, ...prev]);
 
-    // Save to localStorage
+    // Save to localStorage as backup
     const savedCustom = JSON.parse(localStorage.getItem('custom_furniture_products') || '[]');
     savedCustom.unshift(productItem);
     localStorage.setItem('custom_furniture_products', JSON.stringify(savedCustom));
+
+    // Save to MongoDB via Backend API
+    api.createProduct(productItem).catch(() => {});
 
     showToast(`"${productItem.title}" was successfully published!`, 'success');
   };
@@ -181,11 +196,16 @@ export const FurnitureProvider = ({ children }) => {
   const openCheckoutModal = () => setIsCheckoutOpen(true);
   const closeCheckoutModal = () => setIsCheckoutOpen(false);
 
-  const completeOrder = (receiptData) => {
+  const completeOrder = async (receiptData) => {
     setOrderReceipt(receiptData);
     setIsCheckoutOpen(false);
     clearCart();
     setIsOrderSuccessOpen(true);
+
+    // Save order to MongoDB
+    api.submitOrder(receiptData).catch((err) => {
+      console.warn('Order could not be saved to backend:', err);
+    });
   };
 
   const closeOrderSuccessModal = () => setIsOrderSuccessOpen(false);
@@ -247,4 +267,3 @@ export const FurnitureProvider = ({ children }) => {
     </FurnitureContext.Provider>
   );
 };
-
