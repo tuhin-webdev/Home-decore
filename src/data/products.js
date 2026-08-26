@@ -1,4 +1,5 @@
 export const initialProducts = [
+  // 1. Reference Primary Items
   {
     id: "prod-outdoor-1",
     title: "Outdoor Lounge Chair",
@@ -83,6 +84,119 @@ export const initialProducts = [
     dimensions: '12" Diameter x 14"H',
     inStock: true,
     description: "Architectural Scandinavian pendant ceiling fixture turned from solid walnut wood with brushed brass fittings. Produces soft, warm ambient illumination for intimate dining."
+  },
+
+  // 2. New Jute Rug & Floor Decor
+  {
+    id: "prod-rug-1",
+    title: "Hand-Braided Jute Area Rug",
+    category: "decor",
+    price: 195.00,
+    oldPrice: 260.00,
+    deliveryCharge: 15.00,
+    deliveryTime: "2-3 Business Days",
+    image: "https://images.unsplash.com/photo-1600121848594-d8644e57abab?w=800&auto=format&fit=crop&q=80",
+    rating: 4.9,
+    reviews: 512,
+    badge: "Organic Jute",
+    material: "100% Sustainable Organic Natural Jute Fibers",
+    dimensions: '6 ft x 9 ft (Rectangular) / 6 ft Round',
+    inStock: true,
+    description: "Handcrafted by master rug weavers using raw organic jute fibers. The chunky textured weave brings earthy warmth, natural durability, and a breezy coastal chic aesthetic to any room."
+  },
+
+  // 3. Woven Table Mat Set
+  {
+    id: "prod-mat-1",
+    title: "Artisanal Woven Table Mat Set (6-Pack)",
+    category: "decor",
+    price: 65.00,
+    oldPrice: 85.00,
+    deliveryCharge: 5.00,
+    deliveryTime: "2 Business Days",
+    image: "https://images.unsplash.com/photo-1615865417491-9941019fbc00?w=800&auto=format&fit=crop&q=80",
+    rating: 4.8,
+    reviews: 320,
+    badge: "Set of 6",
+    material: "Natural Braided Rattan & Organic Jute Thread",
+    dimensions: '15" Diameter (Set of 6 Placemats + Coasters)',
+    inStock: true,
+    description: "Heat-resistant, handcrafted bohemian table mats that protect dining tabletops against heat and scratches while infusing dining setups with organic texture."
+  },
+
+  // 4. Ceramic Sculptural Donut Vase
+  {
+    id: "prod-vase-1",
+    title: "Nordic Sculptural Ceramic Vase",
+    category: "decor",
+    price: 89.00,
+    oldPrice: 120.00,
+    deliveryCharge: 8.00,
+    deliveryTime: "2 Business Days",
+    image: "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=800&auto=format&fit=crop&q=80",
+    rating: 5.0,
+    reviews: 440,
+    badge: "Handmade",
+    material: "Sandstone Glazed Terracotta & Ceramic",
+    dimensions: '9"W x 4"D x 11"H',
+    inStock: true,
+    description: "Sculptural donut centerpiece vase crafted with a matte granular sandstone finish. Perfect for displaying pampas grass, fresh florals, or as a standalone architectural accent."
+  },
+
+  // 5. Solid Walnut Coffee Table
+  {
+    id: "prod-table-1",
+    title: "Minimalist Solid Walnut Coffee Table",
+    category: "tables",
+    price: 480.00,
+    oldPrice: 620.00,
+    deliveryCharge: 30.00,
+    deliveryTime: "3-4 Business Days",
+    image: "https://images.unsplash.com/photo-1533090161767-e6ffed986c88?w=800&auto=format&fit=crop&q=80",
+    rating: 4.9,
+    reviews: 780,
+    badge: "Solid Hardwood",
+    material: "100% Kiln-Dried American Black Walnut",
+    dimensions: '46"W x 22"D x 16"H',
+    inStock: true,
+    description: "Features organic rounded corners, sturdy cylindrical legs, and rich deep wood grain. Hand-rubbed with natural non-toxic oils for a silky tactile feel."
+  },
+
+  // 6. Amber Ribbed Glass Pendant Lamp
+  {
+    id: "prod-light-2",
+    title: "Amber Fluted Glass Pendant Lamp",
+    category: "lighting",
+    price: 160.00,
+    oldPrice: 210.00,
+    deliveryCharge: 12.00,
+    deliveryTime: "2 Business Days",
+    image: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=800&auto=format&fit=crop&q=80",
+    rating: 4.8,
+    reviews: 195,
+    badge: "Warm Glow",
+    material: "Hand-Blown Ribbed Amber Glass & Matte Gold Brass",
+    dimensions: '11" Diameter x 13"H',
+    inStock: true,
+    description: "Ribbed translucent amber glass that disperses gentle warm illumination across dining tables, breakfast nooks, or bedside reading areas."
+  },
+
+  // 7. Textured Bouclé Accent Ottoman Pouf
+  {
+    id: "prod-pouf-1",
+    title: "Cozy Bouclé Accent Ottoman Pouf",
+    category: "decor",
+    price: 145.00,
+    oldPrice: 190.00,
+    deliveryCharge: 10.00,
+    deliveryTime: "2-3 Business Days",
+    image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&auto=format&fit=crop&q=80",
+    rating: 4.9,
+    reviews: 360,
+    badge: "Cloud Soft",
+    material: "Textured Cream Bouclé & High-Density Memory Foam",
+    dimensions: '18"W x 18"D x 17"H',
+    inStock: true,
+    description: "Soft textured bouclé cube ottoman providing versatile extra seating, a comfortable footrest, or an understated luxury accent piece."
   }
 ];
-

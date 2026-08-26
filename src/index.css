@@ -91,7 +91,7 @@ img {
 a {
   text-decoration: none;
   color: inherit;
-  transition: var(--transition-fast);
+  transition: var(--transition);
 }
 
 button {
@@ -100,12 +100,7 @@ button {
   border: none;
   outline: none;
   background: none;
-  transition: var(--transition-fast);
-  user-select: none;
-}
-
-button:active {
-  transform: scale(0.96);
+  transition: var(--transition);
 }
 
 input, select, textarea {
@@ -114,96 +109,91 @@ input, select, textarea {
 }
 
 /* =========================================================
-   APPLE FROSTED BUTTONS & PILLS
+   REUSABLE UI BUTTONS & BADGES
    ========================================================= */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 22px;
-  font-size: 0.94rem;
+  padding: 10px 24px;
+  font-size: 0.95rem;
   font-weight: 600;
-  border-radius: var(--squircle-pill);
-  transition: var(--transition-normal);
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
   white-space: nowrap;
-  letter-spacing: -0.2px;
 }
 
-.btn-apple-primary,
 .btn-primary {
-  background: linear-gradient(180deg, #FF6E1A 0%, #E64800 100%);
-  color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 4px 14px var(--apple-orange-glow), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+  background-color: var(--primary-orange);
+  color: #ffffff;
+  border: 1px solid var(--primary-orange);
 }
 
-.btn-apple-primary:hover,
 .btn-primary:hover {
-  background: linear-gradient(180deg, #FF7B2E 0%, #F04F00 100%);
-  box-shadow: 0 8px 24px var(--apple-orange-glow), inset 0 1px 1px rgba(255, 255, 255, 0.6);
-  transform: translateY(-1.5px);
+  background-color: var(--primary-orange-hover);
+  border-color: var(--primary-orange-hover);
+  box-shadow: 0 6px 18px rgba(255, 84, 0, 0.35);
+  transform: translateY(-2px);
 }
 
-.btn-apple-ghost,
 .btn-outline {
-  background: rgba(255, 255, 255, 0.45);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: var(--text-primary);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--apple-shadow-sm), var(--glass-specular);
+  background: transparent;
+  color: var(--text-main);
+  border: 1.5px solid #D5CBC2;
 }
 
-.btn-apple-ghost:hover,
 .btn-outline:hover {
-  background: rgba(255, 255, 255, 0.85);
-  border-color: rgba(255, 94, 0, 0.4);
-  color: var(--apple-orange);
-  transform: translateY(-1.5px);
+  border-color: var(--primary-orange);
+  color: var(--primary-orange);
+  background-color: var(--primary-orange-light);
+}
+
+.btn-secondary-outline {
+  background: #FFFFFF;
+  color: var(--primary-orange);
+  border: 1.5px solid var(--primary-orange);
+  box-shadow: 0 2px 8px rgba(255, 84, 0, 0.08);
+}
+
+.btn-secondary-outline:hover {
+  background: var(--primary-orange);
+  color: #FFFFFF;
+}
+
+.btn-secondary-dark {
+  background-color: #242220;
+  color: #FFFFFF;
+  border: 1px solid #242220;
+}
+
+.btn-secondary-dark:hover {
+  background-color: #3A3633;
+  transform: translateY(-2px);
 }
 
 .btn-large {
-  padding: 14px 34px;
+  padding: 14px 32px;
   font-size: 1.05rem;
-  font-weight: 700;
-  border-radius: var(--squircle-pill);
+  border-radius: var(--radius-sm);
 }
 
 .btn-white-pill {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  color: var(--apple-orange);
-  padding: 9px 20px;
-  border-radius: var(--squircle-pill);
-  font-size: 0.86rem;
+  background-color: #FFFFFF;
+  color: var(--primary-orange);
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
   font-weight: 700;
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08), var(--glass-specular);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   display: inline-flex;
   align-items: center;
   gap: 6px;
 }
 
 .btn-white-pill:hover {
-  background: #FFFFFF;
-  color: var(--apple-orange-hover);
-  transform: translateX(4px) scale(1.02);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
-}
-
-.btn-secondary-dark {
-  background: linear-gradient(180deg, #2D2B29 0%, #171615 100%);
-  color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
-  border-radius: var(--squircle-pill);
-}
-
-.btn-secondary-dark:hover {
-  background: linear-gradient(180deg, #3D3A37 0%, #201E1D 100%);
-  transform: translateY(-1.5px);
+  background-color: var(--bg-soft-tint);
+  transform: translateX(4px);
 }
 
 .btn-full-width {
@@ -213,15 +203,14 @@ input, select, textarea {
 .btn-outline-small {
   padding: 8px 16px;
   font-size: 0.88rem;
-  border: 1px solid rgba(255, 94, 0, 0.4);
-  color: var(--apple-orange);
-  border-radius: var(--squircle-pill);
+  border: 1px solid var(--primary-orange);
+  color: var(--primary-orange);
+  border-radius: var(--radius-sm);
   font-weight: 600;
-  background: rgba(255, 255, 255, 0.6);
 }
 
 .btn-outline-small:hover {
-  background: var(--apple-orange);
+  background-color: var(--primary-orange);
   color: #FFFFFF;
 }
 
@@ -236,41 +225,38 @@ input, select, textarea {
 }
 
 .btn-clear-cart:hover {
-  color: #E03131;
+  color: #DC3545;
 }
 
 /* =========================================================
-   APPLE FROSTED GLASS HEADER & NAVIGATION
+   HEADER / NAVBAR
    ========================================================= */
 .site-header {
   position: sticky;
-  top: 12px;
-  z-index: 999;
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 0 16px;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(250, 246, 240, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(239, 232, 223, 0.8);
+  padding: 16px 0;
 }
 
-.apple-glass-header .header-container {
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--squircle-pill);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.05), var(--glass-specular);
-  padding: 12px 24px;
+.header-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  transition: var(--transition-normal);
 }
 
 .brand-logo {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: var(--apple-orange);
+  color: var(--primary-orange);
+  text-decoration: none;
 }
 
 .logo-icon {
@@ -279,7 +265,6 @@ input, select, textarea {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--apple-orange);
 }
 
 .logo-icon svg {
@@ -288,16 +273,16 @@ input, select, textarea {
 }
 
 .logo-text {
-  font-size: 1.45rem;
+  font-size: 1.4rem;
   font-weight: 800;
-  letter-spacing: -0.6px;
-  color: var(--apple-orange);
+  letter-spacing: -0.5px;
+  color: var(--primary-orange);
 }
 
 .main-nav .nav-links {
   display: flex;
   list-style: none;
-  gap: 28px;
+  gap: 32px;
   align-items: center;
 }
 
