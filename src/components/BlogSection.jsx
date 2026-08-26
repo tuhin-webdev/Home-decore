@@ -11,21 +11,21 @@ export const BlogSection = () => {
       date: '15 April 2024',
       title: "Furniture Trends 2024: What's Hot and What's Not",
       desc: 'Discover the latest shifts in organic textures, curved sofas, and sustainable jute rugs dominating contemporary interiors.',
-      image: '/assets/about_us_room.png'
+      image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&auto=format&fit=crop&q=85'
     },
     {
       id: 2,
       date: '14 April 2024',
       title: 'The Ultimate Guide to Choosing the Perfect Sofa',
       desc: 'Everything you need to know about fabric endurance, hardwood frames, and ergonomic cushion density for your lounge.',
-      image: '/assets/hero_couch.jpg'
+      image: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&auto=format&fit=crop&q=85'
     },
     {
       id: 3,
       date: '12 April 2024',
       title: 'Choosing the Right Dining Table for Your Lifestyle',
       desc: 'From solid American walnut to expandable mid-century designs, find the perfect centerpiece for family dinners.',
-      image: '/assets/modern_couch.jpg'
+      image: 'https://images.unsplash.com/photo-1617806118233-18e1de247200?w=800&auto=format&fit=crop&q=85'
     }
   ];
 

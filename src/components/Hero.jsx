@@ -6,15 +6,38 @@ export const Hero = () => {
   const { searchQuery, setSearchQuery, navigateToProduct, products, showToast } = useFurniture();
   const [selectedColor, setSelectedColor] = useState('orange'); // 'orange' | 'teal' | 'white'
 
-  const colors = [
-    { id: 'orange', hex: '#FFA500', name: 'Marigold Sunset' },
-    { id: 'teal', hex: '#20B2AA', name: 'Nordic Teal' },
-    { id: 'white', hex: '#E6E6E6', name: 'Cloud Cream' }
-  ];
+  const colorVariants = {
+    orange: {
+      id: 'orange',
+      hex: '#FFA500',
+      name: 'Marigold Sunset',
+      modelName: 'Bya (Marigold)',
+      price: '$41,56',
+      image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1200&auto=format&fit=crop&q=85'
+    },
+    teal: {
+      id: 'teal',
+      hex: '#20B2AA',
+      name: 'Nordic Teal',
+      modelName: 'Bya (Nordic Teal)',
+      price: '$48,20',
+      image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1200&auto=format&fit=crop&q=85'
+    },
+    white: {
+      id: 'white',
+      hex: '#E8E4DF',
+      name: 'Cloud Cream',
+      modelName: 'Bya (Cloud Cream)',
+      price: '$52,00',
+      image: 'https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=1200&auto=format&fit=crop&q=85'
+    }
+  };
 
-  const handleColorChange = (c) => {
-    setSelectedColor(c.id);
-    showToast(`Selected "${c.name}" fabric finish!`, 'info');
+  const currentVariant = colorVariants[selectedColor] || colorVariants.orange;
+
+  const handleColorChange = (key) => {
+    setSelectedColor(key);
+    showToast(`Switched to "${colorVariants[key].name}" upholstery!`, 'info');
   };
 
   const handleSearchSubmit = (e) => {
@@ -54,7 +77,7 @@ export const Hero = () => {
         </form>
       </div>
 
-      {/* Hero Visual Stage with Hotspots matching Image 1 */}
+      {/* Hero Visual Stage with Dynamic Hotspots */}
       <div className="okaso-sofa-stage">
         
         {/* Interactive Frosted Glass Floating Card */}
@@ -65,10 +88,10 @@ export const Hero = () => {
         >
           <div className="card-top-row">
             <div className="card-item-title-group">
-              <h4 className="card-item-name">Bya</h4>
+              <h4 className="card-item-name">{currentVariant.modelName}</h4>
               <span className="card-item-origin">Japan style</span>
             </div>
-            <span className="card-item-price">$41,56</span>
+            <span className="card-item-price">{currentVariant.price}</span>
           </div>
 
           <div className="card-divider-line"></div>
@@ -76,27 +99,30 @@ export const Hero = () => {
           <div className="card-color-picker-row">
             <span className="color-label">Color</span>
             <div className="color-dots-group">
-              {colors.map((c) => (
-                <button
-                  key={c.id}
-                  type="button"
-                  className={`color-dot-btn ${selectedColor === c.id ? 'active' : ''}`}
-                  style={{ backgroundColor: c.hex }}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleColorChange(c);
-                  }}
-                  title={c.name}
-                  aria-label={c.name}
-                >
-                  {selectedColor === c.id && <Check size={10} color="#FFFFFF" strokeWidth={3} />}
-                </button>
-              ))}
+              {Object.keys(colorVariants).map((key) => {
+                const c = colorVariants[key];
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    className={`color-dot-btn ${selectedColor === c.id ? 'active' : ''}`}
+                    style={{ backgroundColor: c.hex }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleColorChange(c.id);
+                    }}
+                    title={c.name}
+                    aria-label={c.name}
+                  >
+                    {selectedColor === c.id && <Check size={10} color="#1D1D1F" strokeWidth={3} />}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
 
-        {/* Hotspot Pins on Sofa (Image 1 reference) */}
+        {/* Hotspot Pins on Sofa */}
         <div 
           className="okaso-hotspot-pin pin-pillow" 
           onClick={() => targetCouch && navigateToProduct(targetCouch.id)}
@@ -124,15 +150,13 @@ export const Hero = () => {
           <div className="hotspot-dot"></div>
         </div>
 
-        {/* Centerpiece Sofa Image */}
+        {/* Dynamic Centerpiece Sofa Image with Smooth Crossfade */}
         <div className="okaso-sofa-image-container">
           <img
-            src="/assets/hero_couch.jpg"
-            alt="Minimalist Marigold Luxury Sofa"
-            className="okaso-main-sofa-img"
-            onError={(e) => {
-              e.target.src = '/assets/hero_ecrafts_studio.png';
-            }}
+            key={selectedColor}
+            src={currentVariant.image}
+            alt={`eCrafts BD ${currentVariant.name} Minimalist Sofa`}
+            className="okaso-main-sofa-img sofa-transition-fade"
           />
         </div>
 

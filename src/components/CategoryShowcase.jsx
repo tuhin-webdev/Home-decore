@@ -36,10 +36,9 @@ export const CategoryShowcase = () => {
           </div>
           <div className="cat-card-visual">
             <img 
-              src="/assets/modern_chair.jpg" 
-              alt="Luxury Chairs" 
+              src="https://images.unsplash.com/photo-1503602642458-232111445657?w=800&auto=format&fit=crop&q=85" 
+              alt="Luxury Modern Chairs" 
               className="cat-img"
-              onError={(e) => { e.target.src = '/assets/outdoor_lounge.jpg'; }}
             />
           </div>
         </div>
@@ -59,8 +58,8 @@ export const CategoryShowcase = () => {
             </div>
             <div className="cat-card-visual">
               <img 
-                src="/assets/modern_couch.jpg" 
-                alt="Luxury Sofas" 
+                src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=800&auto=format&fit=crop&q=85" 
+                alt="Luxury Modern Sofas" 
                 className="cat-img"
               />
             </div>
@@ -78,8 +77,8 @@ export const CategoryShowcase = () => {
             </div>
             <div className="cat-card-visual">
               <img 
-                src="/assets/hanging_light.png" 
-                alt="Designer Lighting" 
+                src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=800&auto=format&fit=crop&q=85" 
+                alt="Designer Ceiling & Table Lighting" 
                 className="cat-img"
               />
             </div>

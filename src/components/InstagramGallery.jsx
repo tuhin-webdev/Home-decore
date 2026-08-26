@@ -6,11 +6,11 @@ export const InstagramGallery = () => {
   const { showToast } = useFurniture();
 
   const instaPhotos = [
-    { id: 1, img: '/assets/about_us_room.png' },
-    { id: 2, img: '/assets/hero_couch.jpg' },
-    { id: 3, img: '/assets/modern_couch.jpg' },
-    { id: 4, img: '/assets/modern_chair.jpg' },
-    { id: 5, img: '/assets/outdoor_lounge.jpg' }
+    { id: 1, img: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600&auto=format&fit=crop&q=85' },
+    { id: 2, img: 'https://images.unsplash.com/photo-1618219908412-a29a1bb7b86e?w=600&auto=format&fit=crop&q=85' },
+    { id: 3, img: 'https://images.unsplash.com/photo-1616046229478-9901c5536a45?w=600&auto=format&fit=crop&q=85' },
+    { id: 4, img: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=600&auto=format&fit=crop&q=85' },
+    { id: 5, img: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&auto=format&fit=crop&q=85' }
   ];
 
   return (
@@ -25,7 +25,7 @@ export const InstagramGallery = () => {
           </h2>
         </div>
 
-        {/* 5 Photos Grid */}
+        {/* 5 Unique Photos Grid */}
         <div className="insta-photos-grid">
           {instaPhotos.map((photo, index) => (
             <div 

@@ -1,92 +1,77 @@
 export const initialProducts = [
-  // 1. Reference Primary Items
+  // 1. Reference Image 2 Row 1 Products
   {
-    id: "prod-outdoor-1",
-    title: "Outdoor Lounge Chair",
-    category: "outdoor",
-    price: 580.00,
-    oldPrice: 720.00,
-    deliveryCharge: 35.00,
-    deliveryTime: "3 Business Days",
-    image: "/assets/outdoor_lounge.jpg",
-    rating: 4.9,
-    reviews: 1328,
-    badge: "Best Seller",
-    material: "Solid Teak & All-Weather Rattan",
-    dimensions: '32"W x 34"D x 30"H',
-    inStock: true,
-    description: "Carefully engineered with all-weather synthetic rattan weave and water-repellent Sunbrella cushions. Built to elevate both indoor lounges and outdoor sun patios with supreme ergonomics."
-  },
-  {
-    id: "prod-couch-1",
-    title: "Modern Couches",
-    category: "couches",
-    price: 1250.00,
-    oldPrice: 1500.00,
-    deliveryCharge: 50.00,
-    deliveryTime: "3 Business Days",
-    image: "/assets/modern_couch.jpg",
-    rating: 4.9,
-    reviews: 2410,
-    badge: "Featured Luxury",
-    material: "Textured Linen Fabric & Solid Birch Frame",
-    dimensions: '84"W x 36"D x 32"H',
-    inStock: true,
-    description: "Minimalist three-seater sofa crafted with multi-density foam layers, premium woven upholstery, and solid hardwood frame. Includes complementary plant stand styling pairing."
-  },
-  {
-    id: "prod-chair-1",
-    title: "Modern Chair",
+    id: "prod-wooden-chair",
+    title: "Wooden Sofa Chair",
     category: "chairs",
-    price: 240.00,
-    oldPrice: 310.00,
+    price: 80.00,
+    oldPrice: 160.00,
+    deliveryCharge: 10.00,
+    deliveryTime: "2-3 Business Days",
+    image: "https://images.unsplash.com/photo-1580481077190-7361356a1501?w=800&auto=format&fit=crop&q=85",
+    rating: 4.9,
+    reviews: 840,
+    badge: "50% off",
+    material: "Kiln-Dried Birch Wood & Tufted Linen Upholstery",
+    dimensions: '28"W x 30"D x 34"H',
+    inStock: true,
+    hasCountdown: true,
+    countdownDays: 5,
+    description: "Classic mid-century tufted accent chair with solid timber legs, ergonomic back support, and stain-resistant woven fabric."
+  },
+  {
+    id: "prod-circular-chair",
+    title: "Circular Papasan Sofa Chair",
+    category: "chairs",
+    price: 105.00,
+    oldPrice: 120.00,
     deliveryCharge: 15.00,
     deliveryTime: "2-3 Business Days",
-    image: "/assets/modern_chair.jpg",
-    rating: 4.8,
-    reviews: 890,
-    badge: "Popular Pick",
-    material: "Molded Matte Polypropylene & Black Steel",
-    dimensions: '24"W x 23"D x 31"H',
-    inStock: true,
-    description: "Sculptural modern shell chair with organic contours and matte powder-coated steel legs. Ideal for contemporary dining spaces, home offices, or cozy accent nooks."
-  },
-  {
-    id: "prod-swing-1",
-    title: "Bamboo Swing Chairs",
-    category: "chairs",
-    price: 420.00,
-    oldPrice: 530.00,
-    deliveryCharge: 25.00,
-    deliveryTime: "3-4 Business Days",
-    image: "/assets/bamboo_swing.png",
+    image: "https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=800&auto=format&fit=crop&q=85",
     rating: 5.0,
-    reviews: 672,
-    badge: "Trending",
-    material: "Natural Treated Wicker & Powder Coated Iron",
-    dimensions: '38"W x 38"D x 78"H',
+    reviews: 620,
+    badge: "10% off",
+    material: "Natural Rattan Wicker & Cloud Memory Cushion",
+    dimensions: '42" Diameter x 35"H',
     inStock: true,
-    description: "Bohemian teardrop wicker egg hanging chair with weather-treated rattan cage and plush cloud-soft tufted cushion with heavy-duty freestanding steel base."
+    description: "Ultra-cozy circular papasan lounge chair with a sturdy rattan base and deeply tufted cushion for blissful relaxation."
   },
   {
-    id: "prod-light-1",
-    title: "Hanging Light",
-    category: "lighting",
-    price: 180.00,
-    oldPrice: 225.00,
-    deliveryCharge: 10.00,
+    id: "prod-nightstand",
+    title: "Wooden Nightstand",
+    category: "tables",
+    price: 54.00,
+    oldPrice: 60.00,
+    deliveryCharge: 8.00,
     deliveryTime: "2 Business Days",
-    image: "/assets/hanging_light.png",
+    image: "https://images.unsplash.com/photo-1532372576444-dda954194ad0?w=800&auto=format&fit=crop&q=85",
     rating: 4.8,
-    reviews: 415,
-    badge: "Eco Friendly",
-    material: "Solid Walnut Wood & Brushed Brass",
-    dimensions: '12" Diameter x 14"H',
+    reviews: 410,
+    badge: "10% off",
+    material: "100% Solid Natural Oak & Brass Pulls",
+    dimensions: '20"W x 16"D x 22"H',
     inStock: true,
-    description: "Architectural Scandinavian pendant ceiling fixture turned from solid walnut wood with brushed brass fittings. Produces soft, warm ambient illumination for intimate dining."
+    description: "Two-drawer minimalist oak bedside table with smooth glide mechanisms and durable natural oil finish."
+  },
+  {
+    id: "prod-bean-bag",
+    title: "Plush Velvet Bean Bag",
+    category: "chairs",
+    price: 72.00,
+    oldPrice: 90.00,
+    deliveryCharge: 8.00,
+    deliveryTime: "2 Business Days",
+    image: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=800&auto=format&fit=crop&q=85",
+    rating: 4.7,
+    reviews: 290,
+    badge: "20% off",
+    material: "Water-Repellent Velvet & High-Density Poly Beads",
+    dimensions: '36"W x 36"D x 30"H',
+    inStock: true,
+    description: "Ergonomic modern lounge bean bag with reinforced double stitching, removable washable cover, and body-contouring support."
   },
 
-  // 2. New Jute Rug & Floor Decor
+  // 2. Artisanal Jute, Table Mats & Home Decor
   {
     id: "prod-rug-1",
     title: "Hand-Braided Jute Area Rug",
@@ -95,17 +80,15 @@ export const initialProducts = [
     oldPrice: 260.00,
     deliveryCharge: 15.00,
     deliveryTime: "2-3 Business Days",
-    image: "https://images.unsplash.com/photo-1600121848594-d8644e57abab?w=800&auto=format&fit=crop&q=80",
+    image: "https://images.unsplash.com/photo-1600121848594-d8644e57abab?w=800&auto=format&fit=crop&q=85",
     rating: 4.9,
     reviews: 512,
     badge: "Organic Jute",
     material: "100% Sustainable Organic Natural Jute Fibers",
     dimensions: '6 ft x 9 ft (Rectangular) / 6 ft Round',
     inStock: true,
-    description: "Handcrafted by master rug weavers using raw organic jute fibers. The chunky textured weave brings earthy warmth, natural durability, and a breezy coastal chic aesthetic to any room."
+    description: "Handcrafted by master rug weavers using raw organic jute fibers. The chunky textured weave brings earthy warmth and durability to any room."
   },
-
-  // 3. Woven Table Mat Set
   {
     id: "prod-mat-1",
     title: "Artisanal Woven Table Mat Set (6-Pack)",
@@ -114,17 +97,15 @@ export const initialProducts = [
     oldPrice: 85.00,
     deliveryCharge: 5.00,
     deliveryTime: "2 Business Days",
-    image: "https://images.unsplash.com/photo-1615865417491-9941019fbc00?w=800&auto=format&fit=crop&q=80",
+    image: "https://images.unsplash.com/photo-1615865417491-9941019fbc00?w=800&auto=format&fit=crop&q=85",
     rating: 4.8,
     reviews: 320,
     badge: "Set of 6",
     material: "Natural Braided Rattan & Organic Jute Thread",
     dimensions: '15" Diameter (Set of 6 Placemats + Coasters)',
     inStock: true,
-    description: "Heat-resistant, handcrafted bohemian table mats that protect dining tabletops against heat and scratches while infusing dining setups with organic texture."
+    description: "Heat-resistant, handcrafted bohemian table mats that protect dining tabletops against heat and scratches while adding organic texture."
   },
-
-  // 4. Ceramic Sculptural Donut Vase
   {
     id: "prod-vase-1",
     title: "Nordic Sculptural Ceramic Vase",
@@ -133,17 +114,15 @@ export const initialProducts = [
     oldPrice: 120.00,
     deliveryCharge: 8.00,
     deliveryTime: "2 Business Days",
-    image: "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=800&auto=format&fit=crop&q=80",
+    image: "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=800&auto=format&fit=crop&q=85",
     rating: 5.0,
     reviews: 440,
     badge: "Handmade",
     material: "Sandstone Glazed Terracotta & Ceramic",
     dimensions: '9"W x 4"D x 11"H',
     inStock: true,
-    description: "Sculptural donut centerpiece vase crafted with a matte granular sandstone finish. Perfect for displaying pampas grass, fresh florals, or as a standalone architectural accent."
+    description: "Sculptural donut centerpiece vase crafted with a matte granular sandstone finish. Perfect for displaying pampas grass or dried florals."
   },
-
-  // 5. Solid Walnut Coffee Table
   {
     id: "prod-table-1",
     title: "Minimalist Solid Walnut Coffee Table",
@@ -152,17 +131,15 @@ export const initialProducts = [
     oldPrice: 620.00,
     deliveryCharge: 30.00,
     deliveryTime: "3-4 Business Days",
-    image: "https://images.unsplash.com/photo-1533090161767-e6ffed986c88?w=800&auto=format&fit=crop&q=80",
+    image: "https://images.unsplash.com/photo-1533090161767-e6ffed986c88?w=800&auto=format&fit=crop&q=85",
     rating: 4.9,
     reviews: 780,
     badge: "Solid Hardwood",
     material: "100% Kiln-Dried American Black Walnut",
     dimensions: '46"W x 22"D x 16"H',
     inStock: true,
-    description: "Features organic rounded corners, sturdy cylindrical legs, and rich deep wood grain. Hand-rubbed with natural non-toxic oils for a silky tactile feel."
+    description: "Features organic rounded corners, sturdy cylindrical legs, and rich deep wood grain hand-rubbed with non-toxic natural oils."
   },
-
-  // 6. Amber Ribbed Glass Pendant Lamp
   {
     id: "prod-light-2",
     title: "Amber Fluted Glass Pendant Lamp",
@@ -171,17 +148,15 @@ export const initialProducts = [
     oldPrice: 210.00,
     deliveryCharge: 12.00,
     deliveryTime: "2 Business Days",
-    image: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=800&auto=format&fit=crop&q=80",
+    image: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=800&auto=format&fit=crop&q=85",
     rating: 4.8,
     reviews: 195,
     badge: "Warm Glow",
     material: "Hand-Blown Ribbed Amber Glass & Matte Gold Brass",
     dimensions: '11" Diameter x 13"H',
     inStock: true,
-    description: "Ribbed translucent amber glass that disperses gentle warm illumination across dining tables, breakfast nooks, or bedside reading areas."
+    description: "Ribbed translucent amber glass casting a warm romantic ambient glow across dining tables or bedside corners."
   },
-
-  // 7. Textured Bouclé Accent Ottoman Pouf
   {
     id: "prod-pouf-1",
     title: "Cozy Bouclé Accent Ottoman Pouf",
@@ -190,13 +165,81 @@ export const initialProducts = [
     oldPrice: 190.00,
     deliveryCharge: 10.00,
     deliveryTime: "2-3 Business Days",
-    image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&auto=format&fit=crop&q=80",
+    image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&auto=format&fit=crop&q=85",
     rating: 4.9,
     reviews: 360,
     badge: "Cloud Soft",
     material: "Textured Cream Bouclé & High-Density Memory Foam",
     dimensions: '18"W x 18"D x 17"H',
     inStock: true,
-    description: "Soft textured bouclé cube ottoman providing versatile extra seating, a comfortable footrest, or an understated luxury accent piece."
+    description: "Soft textured bouclé cube ottoman providing versatile extra seating or an understated luxury accent piece."
+  },
+  {
+    id: "prod-outdoor-1",
+    title: "Outdoor Teak Lounge Chair",
+    category: "outdoor",
+    price: 580.00,
+    oldPrice: 720.00,
+    deliveryCharge: 35.00,
+    deliveryTime: "3 Business Days",
+    image: "https://images.unsplash.com/photo-1582582621959-48d27397dc69?w=800&auto=format&fit=crop&q=85",
+    rating: 4.9,
+    reviews: 1328,
+    badge: "Best Seller",
+    material: "Solid Teak & All-Weather Rattan",
+    dimensions: '32"W x 34"D x 30"H',
+    inStock: true,
+    description: "All-weather synthetic rattan weave and water-repellent Sunbrella cushions built for supreme comfort."
+  },
+  {
+    id: "prod-swing-1",
+    title: "Bamboo Teardrop Swing Chair",
+    category: "chairs",
+    price: 420.00,
+    oldPrice: 530.00,
+    deliveryCharge: 25.00,
+    deliveryTime: "3-4 Business Days",
+    image: "https://images.unsplash.com/photo-1540574163026-643ea20ade25?w=800&auto=format&fit=crop&q=85",
+    rating: 5.0,
+    reviews: 672,
+    badge: "Trending",
+    material: "Natural Treated Wicker & Powder Coated Iron",
+    dimensions: '38"W x 38"D x 78"H',
+    inStock: true,
+    description: "Bohemian teardrop wicker egg hanging chair with cloud-soft tufted cushion and heavy-duty steel base."
+  },
+  {
+    id: "prod-couch-1",
+    title: "Modern Scandinavian Couches",
+    category: "couches",
+    price: 1250.00,
+    oldPrice: 1500.00,
+    deliveryCharge: 50.00,
+    deliveryTime: "3 Business Days",
+    image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&auto=format&fit=crop&q=85",
+    rating: 4.9,
+    reviews: 2410,
+    badge: "Featured Luxury",
+    material: "Textured Linen Fabric & Solid Birch Frame",
+    dimensions: '84"W x 36"D x 32"H',
+    inStock: true,
+    description: "Minimalist three-seater sofa crafted with multi-density foam layers and solid hardwood frame."
+  },
+  {
+    id: "prod-chair-1",
+    title: "Modern Shell Accent Chair",
+    category: "chairs",
+    price: 240.00,
+    oldPrice: 310.00,
+    deliveryCharge: 15.00,
+    deliveryTime: "2-3 Business Days",
+    image: "https://images.unsplash.com/photo-1503602642458-232111445657?w=800&auto=format&fit=crop&q=85",
+    rating: 4.8,
+    reviews: 890,
+    badge: "Popular Pick",
+    material: "Molded Matte Polypropylene & Black Steel",
+    dimensions: '24"W x 23"D x 31"H',
+    inStock: true,
+    description: "Sculptural modern shell chair with organic contours and matte powder-coated steel legs."
   }
 ];

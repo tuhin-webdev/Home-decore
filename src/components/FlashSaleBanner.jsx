@@ -29,7 +29,7 @@ export const FlashSaleBanner = () => {
 
   const handleClaim = () => {
     document.getElementById('collections')?.scrollIntoView({ behavior: 'smooth' });
-    showToast('Promo code LUXURY10 copied! 25% Flash Discount active at checkout.', 'success');
+    showToast('Promo code LUXURY10 applied! 25% Flash Discount active at checkout.', 'success');
   };
 
   return (
@@ -86,10 +86,9 @@ export const FlashSaleBanner = () => {
         <div className="flash-sale-visual">
           <div className="flash-img-frame">
             <img 
-              src="/assets/about_us_room.png" 
-              alt="Flash Sale Living Room Interior" 
+              src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&auto=format&fit=crop&q=85" 
+              alt="Flash Sale Luxury Living Room" 
               className="flash-room-img"
-              onError={(e) => { e.target.src = '/assets/hero_couch.jpg'; }}
             />
           </div>
         </div>

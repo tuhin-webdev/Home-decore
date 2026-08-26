@@ -14,7 +14,7 @@ export const DealsSection = () => {
       oldPrice: 150.00,
       discount: '30% off',
       rating: 5.0,
-      image: '/assets/modern_chair.jpg',
+      image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&auto=format&fit=crop&q=85',
       desc: 'Ergonomic lumbar support with handcrafted teak armrests and breathable premium leather.'
     },
     {
@@ -25,7 +25,7 @@ export const DealsSection = () => {
       oldPrice: 100.00,
       discount: '20% off',
       rating: 4.9,
-      image: '/assets/outdoor_lounge.jpg',
+      image: 'https://images.unsplash.com/photo-1580481077190-7361356a1501?w=800&auto=format&fit=crop&q=85',
       desc: 'Stainless steel frame with 360-degree smooth swivel base and high-density memory foam.'
     }
   ];
@@ -69,7 +69,7 @@ export const DealsSection = () => {
                   type="button" 
                   className="deal-icon-btn" 
                   title="Quick View"
-                  onClick={() => navigateToProduct(products[0]?.id || 'prod-chair-1')}
+                  onClick={() => navigateToProduct('prod-wooden-chair')}
                 >
                   <Eye size={16} />
                 </button>
@@ -77,7 +77,10 @@ export const DealsSection = () => {
                   type="button" 
                   className="deal-icon-btn" 
                   title="Add to Cart"
-                  onClick={() => addToCart('prod-chair-1', 1)}
+                  onClick={() => {
+                    addToCart('prod-wooden-chair', 1);
+                    showToast(`Added "${deal.title}" to cart!`, 'success');
+                  }}
                 >
                   <RefreshCw size={16} />
                 </button>
@@ -109,7 +112,7 @@ export const DealsSection = () => {
                 <button 
                   type="button" 
                   className="btn-shop-deal"
-                  onClick={() => navigateToProduct('prod-chair-1')}
+                  onClick={() => navigateToProduct('prod-wooden-chair')}
                 >
                   <span>Shop Now</span>
                   <ArrowRight size={14} />
@@ -139,7 +142,11 @@ export const DealsSection = () => {
               </button>
             </div>
             <div className="promo-banner-visual">
-              <img src="/assets/modern_chair.jpg" alt="Gaming Chair" className="promo-banner-img" />
+              <img 
+                src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=800&auto=format&fit=crop&q=85" 
+                alt="Ergonomic Gaming Chair" 
+                className="promo-banner-img" 
+              />
             </div>
           </div>
 
@@ -159,7 +166,11 @@ export const DealsSection = () => {
               </button>
             </div>
             <div className="promo-banner-visual">
-              <img src="/assets/outdoor_lounge.jpg" alt="Wood Chair" className="promo-banner-img" />
+              <img 
+                src="https://images.unsplash.com/photo-1503602642458-232111445657?w=800&auto=format&fit=crop&q=85" 
+                alt="Wood Chair Collection" 
+                className="promo-banner-img" 
+              />
             </div>
           </div>
 

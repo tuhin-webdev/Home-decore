@@ -57,3 +57,4 @@ export const Newsletter = () => {
     </section>
   );
 };
+
