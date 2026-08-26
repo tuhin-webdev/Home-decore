@@ -7,6 +7,10 @@ const FurnitureContext = createContext();
 export const useFurniture = () => useContext(FurnitureContext);
 
 export const FurnitureProvider = ({ children }) => {
+  // Navigation / Page Routing State
+  const [currentView, setCurrentView] = useState('home'); // 'home' | 'product-detail'
+  const [activeProductId, setActiveProductId] = useState(null);
+
   // Products Catalog State
   const [products, setProducts] = useState(() => {
     const savedCustom = localStorage.getItem('custom_furniture_products');
@@ -47,7 +51,7 @@ export const FurnitureProvider = ({ children }) => {
 
   const [appliedDiscount, setAppliedDiscount] = useState(0);
 
-  // Modals & Navigation State
+  // Modals State
   const [selectedProductId, setSelectedProductId] = useState(null);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isAddProductOpen, setIsAddProductOpen] = useState(false);
@@ -69,6 +73,18 @@ export const FurnitureProvider = ({ children }) => {
     localStorage.setItem('furniture_cart', JSON.stringify(cart));
   }, [cart]);
 
+  // Navigation handlers
+  const navigateToProduct = (id) => {
+    setActiveProductId(id);
+    setCurrentView('product-detail');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navigateToHome = () => {
+    setCurrentView('home');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   // Toast Helper
   const showToast = (message, type = 'success') => {
     const id = Date.now() + Math.random();
@@ -78,7 +94,7 @@ export const FurnitureProvider = ({ children }) => {
     }, 3500);
   };
 
-  // Add Custom Product (with Backend & Cloudinary support)
+  // Add Custom Product
   const addProduct = async (newProd) => {
     const productItem = {
       ...newProd,
@@ -219,6 +235,10 @@ export const FurnitureProvider = ({ children }) => {
   return (
     <FurnitureContext.Provider
       value={{
+        currentView,
+        activeProductId,
+        navigateToProduct,
+        navigateToHome,
         products,
         addProduct,
         cart,
