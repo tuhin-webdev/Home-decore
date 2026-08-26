@@ -1,10 +1,3 @@
-/* =========================================================
-   APPLE UI DESIGN SYSTEM & FROSTED GLASSMORPHISM
-   High-end Apple HIG aesthetic with dynamic frosted glass,
-   continuous squircle radii, subtle specular highlights,
-   and superior mobile-friendly touch responsiveness.
-   ========================================================= */
-
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap');
 
 :root {
@@ -79,7 +72,6 @@ body {
   line-height: 1.55;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 img {
@@ -396,7 +388,6 @@ input, select, textarea {
   overflow: hidden;
 }
 
-/* Hanging Ceiling Lamp */
 .hero-hanging-lamp {
   position: absolute;
   top: 0;
@@ -430,7 +421,6 @@ input, select, textarea {
   margin-top: -6px;
 }
 
-/* Organic Orange Background Curves */
 .hero-bg-shapes {
   position: absolute;
   inset: 0;
@@ -798,7 +788,7 @@ input, select, textarea {
   color: #FFFFFF;
 }
 
-.card-outdoor .card-visual {
+.card-visual {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1997,9 +1987,8 @@ input, select, textarea {
   transition: var(--transition-fast);
 }
 
-.pay-option:has(input:checked) {
-  border-color: var(--apple-orange);
-  background: var(--apple-orange-soft);
+.pay-option input:checked + span {
+  color: var(--apple-orange);
 }
 
 .checkout-summary-pill {
@@ -2244,7 +2233,6 @@ input, select, textarea {
 }
 
 @media (max-width: 768px) {
-  /* Site Header Mobile */
   .site-header {
     top: 8px;
     padding: 0 12px;
