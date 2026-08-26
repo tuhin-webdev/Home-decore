@@ -175,7 +175,7 @@ export const ProductModal = () => {
                 onClick={handleBuyNow}
               >
                 <Zap size={18} />
-                <span>Buy Now</span>
+                <span>Order Now</span>
               </button>
             </div>
 

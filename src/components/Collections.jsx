@@ -1,6 +1,6 @@
 import React from 'react';
 import { useFurniture } from '../context/FurnitureContext';
-import { Truck, ChevronsRight, ShoppingCart, Star } from 'lucide-react';
+import { Truck, ChevronsRight, ShoppingCart, Zap } from 'lucide-react';
 
 export const Collections = () => {
   const { products, openProductModal, addToCart, activeCategory, setActiveCategory, searchQuery } = useFurniture();
@@ -46,7 +46,7 @@ export const Collections = () => {
   const swingProd = products.find((p) => p.id === 'prod-swing-1');
   const lightProd = products.find((p) => p.id === 'prod-light-1');
 
-  // Additional Home Decor & New Products (excluding the top 5 reference cards in initial view)
+  // Additional Home Decor & New Products (excluding top 5 in initial full view)
   const additionalProducts = isReferenceView
     ? filteredProducts.filter((p) => !standardReferenceIds.includes(p.id))
     : filteredProducts;
@@ -79,7 +79,7 @@ export const Collections = () => {
           </div>
         </div>
 
-        {/* Primary 5-Card Layout (shown on All Pieces view) */}
+        {/* Primary 5-Card Layout */}
         {isReferenceView && (
           <div className="collections-grid" style={{ marginBottom: 40 }}>
             
@@ -105,7 +105,7 @@ export const Collections = () => {
                     className="btn btn-white-pill explore-btn"
                     onClick={() => openProductModal(outdoorProd.id)}
                   >
-                    <span>Explore more</span>
+                    <span>Order Now</span>
                     <ChevronsRight size={16} />
                   </button>
                 </div>
@@ -121,7 +121,7 @@ export const Collections = () => {
                     className="btn btn-white-pill explore-btn"
                     onClick={() => openProductModal(couchProd.id)}
                   >
-                    <span>Explore more</span>
+                    <span>Order Now</span>
                     <ChevronsRight size={16} />
                   </button>
                 </div>
@@ -160,7 +160,7 @@ export const Collections = () => {
                     className="btn btn-white-pill explore-btn"
                     onClick={() => openProductModal(chairProd.id)}
                   >
-                    <span>Explore more</span>
+                    <span>Order Now</span>
                     <ChevronsRight size={16} />
                   </button>
                 </div>
@@ -184,7 +184,7 @@ export const Collections = () => {
                     className="btn btn-white-pill explore-btn"
                     onClick={() => openProductModal(swingProd.id)}
                   >
-                    <span>Explore more</span>
+                    <span>Order Now</span>
                     <ChevronsRight size={16} />
                   </button>
                 </div>
@@ -208,7 +208,7 @@ export const Collections = () => {
                     className="btn btn-white-pill explore-btn"
                     onClick={() => openProductModal(lightProd.id)}
                   >
-                    <span>Explore more</span>
+                    <span>Order Now</span>
                     <ChevronsRight size={16} />
                   </button>
                 </div>
@@ -270,17 +270,17 @@ export const Collections = () => {
                       <button 
                         type="button" 
                         className="btn btn-white-pill explore-btn"
-                        style={{ flex: 1, padding: '8px 14px' }}
+                        style={{ flex: 1, padding: '9px 14px' }}
                         onClick={() => openProductModal(item.id)}
                       >
-                        <span>Details</span>
+                        <span>Order Now</span>
                         <ChevronsRight size={14} />
                       </button>
                       <button 
                         type="button"
                         className="btn"
                         style={{
-                          background: 'rgba(255, 255, 255, 0.2)',
+                          background: 'rgba(255, 255, 255, 0.22)',
                           color: '#FFFFFF',
                           border: '1px solid rgba(255, 255, 255, 0.4)',
                           borderRadius: '9999px',
