@@ -1,17 +1,17 @@
 import React, { useState } from 'react';
 import { useFurniture } from '../context/FurnitureContext';
-import { ShoppingBag, Plus, Menu, X } from 'lucide-react';
+import { ShoppingBag, Menu, X, Sparkles } from 'lucide-react';
 
 export const Header = () => {
-  const { totalItemsCount, toggleCart, openAddProductModal, openAuthModal } = useFurniture();
+  const { totalItemsCount, toggleCart, openAuthModal } = useFurniture();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="site-header">
+    <header className="site-header apple-glass-header">
       <div className="header-container">
         {/* Brand Logo */}
         <a href="#hero" className="brand-logo">
-          <div className="logo-icon">
+          <div className="logo-icon apple-glass-icon">
             <svg viewBox="0 0 48 36" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M6 14C6 11.7909 7.79086 10 10 10H38C40.2091 10 42 11.7909 42 14V24H6V14Z" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round"/>
               <path d="M2 18C2 16.8954 2.89543 16 4 16H6V26H4C2.89543 26 2 25.1046 2 24V18Z" stroke="currentColor" strokeWidth="2.5"/>
@@ -24,7 +24,7 @@ export const Header = () => {
         </a>
 
         {/* Navigation Menu */}
-        <nav className={`main-nav ${mobileMenuOpen ? 'mobile-active' : ''}`}>
+        <nav className={`main-nav apple-glass-nav ${mobileMenuOpen ? 'mobile-active' : ''}`}>
           <ul className="nav-links">
             <li><a href="#hero" className="nav-link active" onClick={() => setMobileMenuOpen(false)}>Home Page</a></li>
             <li><a href="#collections" className="nav-link" onClick={() => setMobileMenuOpen(false)}>Products</a></li>
@@ -36,55 +36,46 @@ export const Header = () => {
 
         {/* Action Buttons */}
         <div className="header-actions">
-          {/* Add Product CTA */}
-          <button 
-            type="button" 
-            className="btn btn-secondary-outline add-product-btn" 
-            onClick={openAddProductModal}
-          >
-            <Plus size={16} />
-            <span>Add Product</span>
-          </button>
-
           {/* Auth Actions */}
           <button 
             type="button" 
-            className="btn btn-outline" 
+            className="btn btn-apple-ghost" 
             onClick={() => openAuthModal('login')}
           >
             Log in
           </button>
           <button 
             type="button" 
-            className="btn btn-primary" 
+            className="btn btn-apple-primary" 
             onClick={() => openAuthModal('signup')}
           >
-            Sign up
+            <span>Sign up</span>
           </button>
 
           {/* Cart Trigger */}
           <button 
             type="button" 
-            className="cart-trigger-btn" 
+            className="cart-trigger-btn apple-glass-btn" 
             onClick={toggleCart} 
             aria-label="Shopping Cart"
           >
-            <ShoppingBag size={20} />
-            <span className="cart-badge">{totalItemsCount}</span>
+            <ShoppingBag size={19} />
+            {totalItemsCount > 0 && (
+              <span className="cart-badge apple-badge-pulse">{totalItemsCount}</span>
+            )}
           </button>
 
           {/* Mobile Menu Toggle */}
           <button 
             type="button" 
-            className="mobile-toggle-btn" 
+            className="mobile-toggle-btn apple-glass-btn" 
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle navigation"
           >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
     </header>
   );
 };
-
