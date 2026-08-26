@@ -29,3 +29,4 @@ export const uploadToCloudinary = (fileBuffer, folder = 'home-decore') => {
 };
 
 export default cloudinary;
+
