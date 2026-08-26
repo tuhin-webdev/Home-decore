@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Furniture | Make You Feel Luxury</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Announcement / Notification Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Top Curved Header & Navigation -->
+  <header class="site-header">
+    <div class="header-container">
+      <!-- Brand Logo -->
+      <a href="#hero" class="brand-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 48 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 14C6 11.7909 7.79086 10 10 10H38C40.2091 10 42 11.7909 42 14V24H6V14Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M2 18C2 16.8954 2.89543 16 4 16H6V26H4C2.89543 26 2 25.1046 2 24V18Z" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M42 16H44C45.1046 16 46 16.8954 46 18V24C46 25.1046 45.1046 26 44 26H42V16Z" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M8 26V31M40 26V31" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M18 10V24M30 10V24" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2"/>
+          </svg>
+        </div>
+        <span class="logo-text">Furniture</span>
+      </a>
+
+      <!-- Navigation Menu -->
+      <nav class="main-nav" id="main-nav">
+        <ul class="nav-links">
+          <li><a href="#hero" class="nav-link active">Home Page</a></li>
+          <li><a href="#collections" class="nav-link">Products</a></li>
+          <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+          <li><a href="#about" class="nav-link">About us</a></li>
+        </ul>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="header-actions">
+        <!-- Add Product CTA -->
+        <button class="btn btn-secondary-outline add-product-btn" id="open-add-product-btn">
+          <i class="fa-solid fa-plus"></i>
+          <span>Add Product</span>
+        </button>
+
+        <!-- Auth Actions -->
+        <button class="btn btn-outline" id="login-btn">Log in</button>
+        <button class="btn btn-primary" id="signup-btn">Sign up</button>
+
+        <!-- Cart Trigger Button -->
+        <button class="cart-trigger-btn" id="cart-toggle-btn" aria-label="Shopping Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge" id="cart-badge-count">0</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-toggle-btn" id="mobile-toggle-btn" aria-label="Toggle navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main class="main-content">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="hero">
+      <!-- Hanging Ceiling Light Illustration/Element -->
+      <div class="hero-hanging-lamp">
+        <div class="lamp-wire"></div>
+        <div class="lamp-shade"></div>
+        <div class="lamp-glow"></div>
+      </div>
+
+      <!-- Background Curved Shapes -->
+      <div class="hero-bg-shapes">
+        <div class="orange-curve-top-right"></div>
+        <div class="orange-curve-bottom-left"></div>
+      </div>
+
+      <div class="hero-container">
+        <!-- Hero Left / Image Showcase -->
+        <div class="hero-visual">
+          <div class="hero-image-wrapper">
+            <img src="assets/hero_couch.jpg" alt="Luxury Modern Sectional Couch" class="hero-main-img" id="hero-img">
+            <div class="hero-img-badge">
+              <span class="badge-dot"></span>
+              <span>New Luxury Arrival</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Right / Content -->
+        <div class="hero-content">
+          <h1 class="hero-title">Make you feel luxury</h1>
+          <p class="hero-description">
+            Experience timeless craftsmanship and unmatched comfort designed for modern living. 
+            Every piece is curated with high-density foam, sustainable hardwood frames, and premium upholstery tailored to your lifestyle.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#collections" class="btn btn-primary btn-large hero-shop-btn">
+              <span>Shop now</span>
+              <i class="fa-solid fa-arrow-trend-up"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERO BOTTOM STATS & SEARCH BAR -->
+      <div class="hero-bottom-bar">
+        <div class="bottom-bar-container">
+          
+          <!-- Search Box -->
+          <div class="hero-search-wrapper">
+            <div class="search-input-box">
+              <i class="fa-solid fa-magnifying-glass search-icon"></i>
+              <input type="text" id="product-search-input" placeholder="What are you looking for ?" autocomplete="off">
+              <button class="search-clear-btn" id="search-clear-btn" style="display: none;">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Divider -->
+          <div class="stats-divider"></div>
+
+          <!-- Stats 1: Customer Reviews -->
+          <div class="stat-item stat-reviews">
+            <div class="avatar-stack">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&auto=format&fit=crop&q=80" alt="Customer" class="avatar-img">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&auto=format&fit=crop&q=80" alt="Customer" class="avatar-img">
+              <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=80&auto=format&fit=crop&q=80" alt="Customer" class="avatar-img">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&auto=format&fit=crop&q=80" alt="Customer" class="avatar-img">
+            </div>
+            <div class="stat-text">
+              <strong class="stat-number">1.3 M+</strong>
+              <span class="stat-label">Customer reviews</span>
+            </div>
+          </div>
+
+          <!-- Divider -->
+          <div class="stats-divider"></div>
+
+          <!-- Stats 2: Active Members -->
+          <div class="stat-item">
+            <div class="stat-text">
+              <strong class="stat-number">4.7 M+</strong>
+              <span class="stat-label">Active members</span>
+            </div>
+          </div>
+
+          <!-- Divider -->
+          <div class="stats-divider"></div>
+
+          <!-- Stats 3: Delivery Time -->
+          <div class="stat-item">
+            <div class="stat-text">
+              <strong class="stat-number">3 day</strong>
+              <span class="stat-label">Delevery time</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- OUR COLLECTIONS SECTION -->
+    <section class="collections-section" id="collections">
+      <div class="section-container">
+        
+        <!-- Section Title -->
+        <div class="section-header">
+          <h2 class="section-title">Our <span class="highlight-underline">Collections</span></h2>
+          <p class="section-subtitle">Discover handcrafted luxury seating, tables, and ambient illumination engineered for elegance.</p>
+          
+          <!-- Category Filter Pills -->
+          <div class="category-filters" id="category-filters">
+            <button class="filter-pill active" data-category="all">All Pieces</button>
+            <button class="filter-pill" data-category="outdoor">Outdoor</button>
+            <button class="filter-pill" data-category="couches">Couches</button>
+            <button class="filter-pill" data-category="chairs">Chairs</button>
+            <button class="filter-pill" data-category="lighting">Lighting</button>
+            <button class="filter-pill" data-category="custom">Custom Added</button>
+          </div>
+        </div>
+
+        <!-- Collections Grid (Matches Exact Reference Image) -->
+        <div class="collections-grid" id="collections-grid">
+          
+          <!-- Card 1: Outdoor Lounge Chair (Top Left) -->
+          <div class="collection-card card-outdoor" data-id="prod-outdoor-1" data-category="outdoor">
+            <div class="card-gradient-bg"></div>
+            <div class="card-content-top">
+              <h3 class="card-title">Outdoor<br>Lounge Chair</h3>
+            </div>
+            <div class="card-visual">
+              <img src="assets/outdoor_lounge.jpg" alt="Outdoor Lounge Chair Set" class="card-img" loading="lazy">
+            </div>
+            <div class="card-footer-action">
+              <div class="card-price-tag">
+                <span class="price-val">$580</span>
+                <span class="delivery-val"><i class="fa-solid fa-truck-fast"></i> +$35 Delivery</span>
+              </div>
+              <button class="btn btn-white-pill explore-btn" onclick="openProductModal('prod-outdoor-1')">
+                <span>Explore more</span>
+                <i class="fa-solid fa-angles-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 2: Modern Couches (Top Right / Wide) -->
+          <div class="collection-card card-modern-couch" data-id="prod-couch-1" data-category="couches">
+            <div class="card-gradient-bg"></div>
+            <div class="card-header-action">
+              <button class="btn btn-white-pill explore-btn" onclick="openProductModal('prod-couch-1')">
+                <span>Explore more</span>
+                <i class="fa-solid fa-angles-right"></i>
+              </button>
+            </div>
+            <div class="card-visual">
+              <img src="assets/modern_couch.jpg" alt="Modern Grey Couches with Plant" class="card-img" loading="lazy">
+            </div>
+            <div class="card-footer-action card-footer-split">
+              <div class="card-title-group">
+                <h3 class="card-title">Modern<br>Couches</h3>
+              </div>
+              <div class="card-price-tag">
+                <span class="price-val">$1,250</span>
+                <span class="delivery-val"><i class="fa-solid fa-truck-fast"></i> +$50 Delivery</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Modern Chair (Bottom Left) -->
+          <div class="collection-card card-mini card-chair" data-id="prod-chair-1" data-category="chairs">
+            <div class="card-mini-visual">
+              <img src="assets/modern_chair.jpg" alt="Modern Chair" class="card-img" loading="lazy">
+            </div>
+            <div class="card-mini-footer">
+              <h3 class="card-mini-title">Modern Chair</h3>
+              <div class="card-mini-pricing">
+                <span class="price-val">$240</span>
+                <span class="delivery-val">+ $15 Del.</span>
+              </div>
+              <button class="btn btn-white-pill explore-btn" onclick="openProductModal('prod-chair-1')">
+                <span>Explore more</span>
+                <i class="fa-solid fa-angles-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 4: Bamboo Swing Chairs (Bottom Center) -->
+          <div class="collection-card card-mini card-swing" data-id="prod-swing-1" data-category="chairs">
+            <div class="card-mini-visual">
+              <img src="assets/bamboo_swing.png" alt="Bamboo Swing Chairs" class="card-img" loading="lazy">
+            </div>
+            <div class="card-mini-footer">
+              <h3 class="card-mini-title">Bamboo Swing<br>Chairs</h3>
+              <div class="card-mini-pricing">
+                <span class="price-val">$420</span>
+                <span class="delivery-val">+ $25 Del.</span>
+              </div>
+              <button class="btn btn-white-pill explore-btn" onclick="openProductModal('prod-swing-1')">
+                <span>Explore more</span>
+                <i class="fa-solid fa-angles-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 5: Hanging Light (Bottom Right) -->
+          <div class="collection-card card-mini card-light" data-id="prod-light-1" data-category="lighting">
+            <div class="card-mini-visual">
+              <img src="assets/hanging_light.png" alt="Hanging Light Fixture" class="card-img" loading="lazy">
+            </div>
+            <div class="card-mini-footer">
+              <h3 class="card-mini-title">Hanging Light</h3>
+              <div class="card-mini-pricing">
+                <span class="price-val">$180</span>
+                <span class="delivery-val">+ $10 Del.</span>
+              </div>
+              <button class="btn btn-white-pill explore-btn" onclick="openProductModal('prod-light-1')">
+                <span>Explore more</span>
+                <i class="fa-solid fa-angles-right"></i>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Custom User Added Products Container -->
+        <div class="custom-products-section" id="custom-products-wrapper" style="display: none;">
+          <h3 class="sub-section-title">New Arrivals & Custom Creations</h3>
+          <div class="collections-grid" id="custom-grid"></div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ABOUT US SECTION -->
+    <section class="about-section" id="about">
+      <div class="section-container">
+        
+        <h2 class="section-title text-center">About Us</h2>
+
+        <div class="about-grid">
+          
+          <!-- About Text Content -->
+          <div class="about-content">
+            <p class="about-paragraph">
+              Lorem ipsum dolor sit amet consectetur. Sit lacus sed nisi tortor sed elit rutrum viverra luctus. Ultricies egestas est aliquet urna. Vulputate congue lobortis nisl mattis. Iaculis viverra mauris mattis mattis et luctus. Ultricies egestas est aliquet urna. Vulputate congue lobortis nisl.
+            </p>
+            <p class="about-paragraph-sub">
+              Our master artisans blend ergonomic precision with sculptural aesthetics. Each piece undergoes rigorous testing to guarantee heirloom quality for generations to come.
+            </p>
+            <div class="about-cta-wrapper">
+              <button class="btn btn-primary btn-large explore-btn" id="about-explore-btn">
+                <span>Explore more</span>
+                <i class="fa-solid fa-angles-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- About Visual Representation -->
+          <div class="about-visual">
+            <div class="about-arch-frame">
+              <img src="assets/about_us_room.png" alt="About Luxury Interior Showcase" class="about-img">
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES HIGHLIGHTS -->
+    <section class="services-section" id="services">
+      <div class="section-container">
+        <div class="services-grid">
+          <div class="service-box">
+            <div class="service-icon"><i class="fa-solid fa-truck-fast"></i></div>
+            <h4>Express 3-Day Delivery</h4>
+            <p>Guaranteed white-glove setup and prompt doorstep transit worldwide.</p>
+          </div>
+          <div class="service-box">
+            <div class="service-icon"><i class="fa-solid fa-couch"></i></div>
+            <h4>Custom Dimensions</h4>
+            <p>Tailor upholstery fabrics, wood stains, and sizes to your floorplan.</p>
+          </div>
+          <div class="service-box">
+            <div class="service-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h4>10-Year Warranty</h4>
+            <p>Built with solid kiln-dried hardwoods and stress-tested joinery.</p>
+          </div>
+          <div class="service-box">
+            <div class="service-icon"><i class="fa-solid fa-headset"></i></div>
+            <h4>Interior Consultation</h4>
+            <p>Complimentary 3D room styling session with certified designers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-container">
+      <div class="footer-top">
+        
+        <!-- Col 1: Brand & Social -->
+        <div class="footer-col brand-col">
+          <div class="brand-logo footer-logo">
+            <div class="logo-icon">
+              <svg viewBox="0 0 48 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 14C6 11.7909 7.79086 10 10 10H38C40.2091 10 42 11.7909 42 14V24H6V14Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M2 18C2 16.8954 2.89543 16 4 16H6V26H4C2.89543 26 2 25.1046 2 24V18Z" stroke="currentColor" stroke-width="2.5"/>
+                <path d="M42 16H44C45.1046 16 46 16.8954 46 18V24C46 25.1046 45.1046 26 44 26H42V16Z" stroke="currentColor" stroke-width="2.5"/>
+                <path d="M8 26V31M40 26V31" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="logo-text">Furniture</span>
+          </div>
+          <p class="footer-desc">
+            Lorem ipsum dolor sit amet consectetur. Ornare semper quis magna duis egestas sit. Ut enim quem dui tincidunt quam viverra adipiscing morbi turpis sed sagittis etiam tellus.
+          </p>
+          <div class="footer-social-links">
+            <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://x.com" target="_blank" rel="noopener" aria-label="X Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+
+        <!-- Col 2: Navigation Links -->
+        <div class="footer-col">
+          <ul class="footer-nav">
+            <li><a href="#about">About us</a></li>
+            <li><a href="#collections">Products</a></li>
+            <li><a href="#services">Our Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Policy Links -->
+        <div class="footer-col">
+          <ul class="footer-nav">
+            <li><a href="#privacy">Privacy policy</a></li>
+            <li><a href="#terms">Terms of use</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Contact Information -->
+        <div class="footer-col contact-col">
+          <ul class="footer-contact-list">
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span>800 Winward Drive, Suite A, Covington, LA 70433</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-envelope"></i>
+              <a href="mailto:info@tempestutilityconsulting.com">info@tempestutilityconsulting.com</a>
+            </li>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <a href="tel:3182286768">(318) 228-6768</a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Furniture Inc. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================== -->
+  <!-- MODAL: PRODUCT DETAILS (Interactive Showcase) -->
+  <!-- ============================================== -->
+  <div class="modal-overlay" id="product-modal-overlay">
+    <div class="modal-card product-detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
+      <button class="modal-close-btn" id="product-modal-close" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="product-modal-body">
+        <!-- Modal Left: Image Display -->
+        <div class="modal-img-column">
+          <div class="modal-main-img-container">
+            <img src="" alt="Product Detail Preview" id="modal-product-img" class="modal-main-img">
+            <span class="modal-discount-tag" id="modal-badge-tag">Popular</span>
+          </div>
+          <div class="modal-perks">
+            <div class="perk-item"><i class="fa-solid fa-shield"></i> 10-Yr Warranty</div>
+            <div class="perk-item"><i class="fa-solid fa-rotate-left"></i> 30-Day Returns</div>
+            <div class="perk-item"><i class="fa-solid fa-certificate"></i> Certified Wood</div>
+          </div>
+        </div>
+
+        <!-- Modal Right: Full Specifications & Price Breakdown -->
+        <div class="modal-info-column">
+          <div class="modal-category-tag" id="modal-product-category">Living Room</div>
+          <h2 class="modal-product-title" id="modal-product-title">Outdoor Lounge Chair</h2>
+          
+          <div class="modal-ratings-row">
+            <div class="stars">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star-half-stroke"></i>
+            </div>
+            <span class="rating-score">4.9</span>
+            <span class="rating-count">(1,328 verified reviews)</span>
+          </div>
+
+          <!-- Price & Delivery Charge Breakdown -->
+          <div class="modal-pricing-box">
+            <div class="price-row">
+              <span class="price-label">Product Price:</span>
+              <div class="price-figures">
+                <span class="current-price" id="modal-product-price">$580.00</span>
+                <span class="old-price" id="modal-old-price">$720.00</span>
+              </div>
+            </div>
+            
+            <div class="delivery-charge-row">
+              <span class="delivery-label">
+                <i class="fa-solid fa-truck-fast"></i> Delivery Charge:
+              </span>
+              <span class="delivery-amount" id="modal-delivery-charge">$35.00</span>
+            </div>
+
+            <div class="delivery-time-row">
+              <span class="time-label"><i class="fa-regular fa-clock"></i> Estimated Delivery:</span>
+              <span class="time-val" id="modal-delivery-time">3 Business Days</span>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="modal-description-section">
+            <h4>Description</h4>
+            <p id="modal-product-desc">
+              Carefully engineered with all-weather synthetic rattan weave and water-repellent Sunbrella cushions. Built to elevate both indoor lounges and outdoor sun patios.
+            </p>
+          </div>
+
+          <!-- Specifications -->
+          <div class="modal-specs-grid">
+            <div class="spec-item">
+              <span class="spec-name">Material:</span>
+              <span class="spec-value" id="modal-spec-material">Solid Teak & All-Weather Rattan</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-name">Dimensions:</span>
+              <span class="spec-value" id="modal-spec-dims">32"W x 34"D x 30"H</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-name">Availability:</span>
+              <span class="spec-value in-stock" id="modal-stock-status"><i class="fa-solid fa-check"></i> In Stock (Fast Dispatch)</span>
+            </div>
+          </div>
+
+          <!-- Quantity Selector & Total Calculation -->
+          <div class="modal-actions-wrapper">
+            <div class="quantity-controller">
+              <label for="modal-qty-input">Quantity:</label>
+              <div class="qty-btn-group">
+                <button type="button" class="qty-btn" id="qty-minus-btn" aria-label="Decrease quantity">-</button>
+                <input type="number" id="modal-qty-input" value="1" min="1" max="99" readonly>
+                <button type="button" class="qty-btn" id="qty-plus-btn" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+
+            <div class="modal-live-total">
+              <span class="total-label">Subtotal + Delivery:</span>
+              <span class="total-amount" id="modal-total-calc">$615.00</span>
+            </div>
+          </div>
+
+          <!-- Purchase Action Buttons -->
+          <div class="modal-buttons-row">
+            <button class="btn btn-primary btn-large" id="modal-add-to-cart-btn">
+              <i class="fa-solid fa-cart-plus"></i>
+              <span>Add to Cart</span>
+            </button>
+            <button class="btn btn-secondary-dark btn-large" id="modal-buy-now-btn">
+              <i class="fa-solid fa-bolt"></i>
+              <span>Buy Now</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================== -->
+  <!-- MODAL: ADD NEW PRODUCT (Form) -->
+  <!-- ============================================== -->
+  <div class="modal-overlay" id="add-product-modal-overlay">
+    <div class="modal-card add-product-modal" role="dialog" aria-modal="true" aria-labelledby="add-prod-heading">
+      <button class="modal-close-btn" id="add-product-modal-close" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="add-product-header">
+        <div class="header-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+        <div>
+          <h2 id="add-prod-heading">Add New Furniture Item</h2>
+          <p>Fill out the product information, delivery fees, and image details below to publish to the catalog.</p>
+        </div>
+      </div>
+
+      <form id="add-product-form" class="add-product-form">
+        <div class="form-grid">
+          
+          <!-- Product Name -->
+          <div class="form-group full-width">
+            <label for="new-prod-name">Product Name *</label>
+            <input type="text" id="new-prod-name" placeholder="e.g. Nordic Minimalist Armchair" required>
+          </div>
+
+          <!-- Category -->
+          <div class="form-group">
+            <label for="new-prod-category">Category *</label>
+            <select id="new-prod-category" required>
+              <option value="chairs">Chairs & Armchairs</option>
+              <option value="couches">Couches & Sofas</option>
+              <option value="outdoor">Outdoor Living</option>
+              <option value="lighting">Lamps & Lighting</option>
+              <option value="tables">Tables & Consoles</option>
+            </select>
+          </div>
+
+          <!-- Product Price -->
+          <div class="form-group">
+            <label for="new-prod-price">Product Price ($ USD) *</label>
+            <div class="input-prefix-wrapper">
+              <span class="input-prefix">$</span>
+              <input type="number" id="new-prod-price" placeholder="299.00" min="1" step="0.01" required>
+            </div>
+          </div>
+
+          <!-- Delivery Charge -->
+          <div class="form-group">
+            <label for="new-prod-delivery">Delivery Charge ($ USD) *</label>
+            <div class="input-prefix-wrapper">
+              <span class="input-prefix">$</span>
+              <input type="number" id="new-prod-delivery" placeholder="25.00" min="0" step="0.01" required>
+            </div>
+            <small class="field-hint">Enter 0 for Free Delivery</small>
+          </div>
+
+          <!-- Estimated Delivery Days -->
+          <div class="form-group">
+            <label for="new-prod-days">Delivery Time Estimate *</label>
+            <input type="text" id="new-prod-days" placeholder="e.g. 3-4 Business Days" value="3 Business Days" required>
+          </div>
+
+          <!-- Material / Spec -->
+          <div class="form-group">
+            <label for="new-prod-material">Material & Finish</label>
+            <input type="text" id="new-prod-material" placeholder="e.g. Solid Walnut Wood & Bouclé Fabric">
+          </div>
+
+          <!-- Dimensions -->
+          <div class="form-group">
+            <label for="new-prod-dims">Dimensions (W x D x H)</label>
+            <input type="text" id="new-prod-dims" placeholder='e.g. 30"W x 32"D x 31"H'>
+          </div>
+
+          <!-- Image Selection (Presets or URL) -->
+          <div class="form-group full-width">
+            <label>Product Image Source *</label>
+            <div class="image-preset-picker">
+              <label class="preset-option">
+                <input type="radio" name="image-preset" value="preset-1" checked>
+                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=150&auto=format&fit=crop&q=80" alt="Preset 1">
+                <span>Velvet Armchair</span>
+              </label>
+              <label class="preset-option">
+                <input type="radio" name="image-preset" value="preset-2">
+                <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=150&auto=format&fit=crop&q=80" alt="Preset 2">
+                <span>Green Sofa</span>
+              </label>
+              <label class="preset-option">
+                <input type="radio" name="image-preset" value="preset-3">
+                <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=150&auto=format&fit=crop&q=80" alt="Preset 3">
+                <span>Desk & Lamp</span>
+              </label>
+              <label class="preset-option">
+                <input type="radio" name="image-preset" value="custom-url">
+                <div class="preset-custom-box"><i class="fa-solid fa-link"></i></div>
+                <span>Custom URL</span>
+              </label>
+            </div>
+            
+            <div class="custom-url-field" id="custom-url-container" style="display: none; margin-top: 10px;">
+              <input type="url" id="new-prod-img-url" placeholder="https://example.com/image.jpg">
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="form-group full-width">
+            <label for="new-prod-desc">Product Description</label>
+            <textarea id="new-prod-desc" rows="3" placeholder="Describe the comfort, craftsmanship, styling, and distinctive qualities of this furniture..."></textarea>
+          </div>
+
+        </div>
+
+        <div class="form-footer">
+          <button type="button" class="btn btn-outline" id="add-product-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-large">
+            <i class="fa-solid fa-check"></i>
+            <span>Publish Product</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ============================================== -->
+  <!-- CART DRAWER (Slide-in E-Commerce Cart) -->
+  <!-- ============================================== -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay"></div>
+  
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-heading">
+    <div class="cart-drawer-header">
+      <div class="cart-header-title">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <h3 id="cart-heading">Your Shopping Bag</h3>
+        <span class="cart-header-count" id="cart-header-count">0 items</span>
+      </div>
+      <button class="cart-close-btn" id="cart-close-btn" aria-label="Close cart">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Empty State -->
+    <div class="cart-empty-state" id="cart-empty-state">
+      <div class="empty-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+      <h4>Your bag is currently empty</h4>
+      <p>Browse our collections and pick luxury furniture to add to your order.</p>
+      <button class="btn btn-primary" onclick="closeCart(); location.href='#collections'">Explore Collections</button>
+    </div>
+
+    <!-- Cart Items List -->
+    <div class="cart-items-container" id="cart-items-container" style="display: none;">
+      <!-- Dynamically populated via JS -->
+    </div>
+
+    <!-- Cart Footer & Checkout Breakdown -->
+    <div class="cart-drawer-footer" id="cart-drawer-footer" style="display: none;">
+      
+      <!-- Promo Code -->
+      <div class="promo-box">
+        <input type="text" id="cart-promo-input" placeholder="Promo code (Try: LUXURY10)">
+        <button type="button" class="btn btn-outline-small" id="apply-promo-btn">Apply</button>
+      </div>
+      <div class="promo-feedback" id="promo-feedback"></div>
+
+      <!-- Financial Calculation -->
+      <div class="cart-summary-calculations">
+        <div class="summary-line">
+          <span>Items Subtotal:</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div class="summary-line">
+          <span>Total Delivery Charges:</span>
+          <span id="cart-delivery-total">$0.00</span>
+        </div>
+        <div class="summary-line discount-line" id="discount-row" style="display: none;">
+          <span>Discount (10% OFF):</span>
+          <span id="cart-discount-total">-$0.00</span>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-line total-line">
+          <strong>Grand Total:</strong>
+          <strong id="cart-grand-total">$0.00</strong>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="cart-action-buttons">
+        <button class="btn btn-primary btn-large btn-full-width" id="checkout-btn">
+          <i class="fa-solid fa-lock"></i>
+          <span>Proceed to Checkout</span>
+        </button>
+        <button class="btn btn-clear-cart" id="clear-cart-btn">
+          <i class="fa-regular fa-trash-can"></i> Clear Bag
+        </button>
+      </div>
+
+    </div>
+  </aside>
+
+
+  <!-- ============================================== -->
+  <!-- CHECKOUT SIMULATION MODAL -->
+  <!-- ============================================== -->
+  <div class="modal-overlay" id="checkout-modal-overlay">
+    <div class="modal-card checkout-modal" role="dialog" aria-modal="true">
+      <button class="modal-close-btn" id="checkout-modal-close" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="checkout-modal-header">
+        <i class="fa-solid fa-credit-card"></i>
+        <div>
+          <h3>Secure Checkout</h3>
+          <p>Complete your shipping and delivery details.</p>
+        </div>
+      </div>
+
+      <form id="checkout-form" class="checkout-form">
+        <div class="checkout-sections">
+          
+          <div class="checkout-section-box">
+            <h4>1. Shipping & Delivery Address</h4>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="ship-name">Full Name *</label>
+                <input type="text" id="ship-name" required value="Johnathan Doe">
+              </div>
+              <div class="form-group">
+                <label for="ship-phone">Phone Number *</label>
+                <input type="tel" id="ship-phone" required value="(318) 555-0199">
+              </div>
+              <div class="form-group full-width">
+                <label for="ship-address">Street Address *</label>
+                <input type="text" id="ship-address" required value="800 Winward Drive, Suite A">
+              </div>
+              <div class="form-group">
+                <label for="ship-city">City *</label>
+                <input type="text" id="ship-city" required value="Covington">
+              </div>
+              <div class="form-group">
+                <label for="ship-zip">Zip / Postal Code *</label>
+                <input type="text" id="ship-zip" required value="70433">
+              </div>
+            </div>
+          </div>
+
+          <div class="checkout-section-box">
+            <h4>2. Payment Method</h4>
+            <div class="payment-options">
+              <label class="pay-option">
+                <input type="radio" name="pay-method" value="card" checked>
+                <span><i class="fa-solid fa-credit-card"></i> Credit / Debit Card</span>
+              </label>
+              <label class="pay-option">
+                <input type="radio" name="pay-method" value="applepay">
+                <span><i class="fa-brands fa-apple-pay"></i> Apple Pay</span>
+              </label>
+              <label class="pay-option">
+                <input type="radio" name="pay-method" value="cod">
+                <span><i class="fa-solid fa-truck"></i> Cash on Delivery</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="checkout-summary-pill">
+            <span>Amount to Pay (including delivery):</span>
+            <strong id="checkout-final-amount">$0.00</strong>
+          </div>
+
+        </div>
+
+        <div class="form-footer">
+          <button type="button" class="btn btn-outline" id="checkout-cancel-btn">Back to Bag</button>
+          <button type="submit" class="btn btn-primary btn-large">
+            <i class="fa-solid fa-shield-check"></i>
+            <span>Confirm & Place Order</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ============================================== -->
+  <!-- ORDER SUCCESS MODAL -->
+  <!-- ============================================== -->
+  <div class="modal-overlay" id="order-success-overlay">
+    <div class="modal-card order-success-modal" role="dialog" aria-modal="true">
+      <div class="success-icon-badge">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h2>Order Placed Successfully!</h2>
+      <p class="order-number-text">Order Ref: <strong id="order-ref-code">#FURN-89214</strong></p>
+      <p class="order-success-desc">
+        Thank you for choosing luxury. Your furniture pieces are being prepared for dispatch with express white-glove 3-day delivery.
+      </p>
+
+      <div class="order-receipt-box">
+        <div class="receipt-line">
+          <span>Items Ordered:</span>
+          <span id="receipt-items-count">0 items</span>
+        </div>
+        <div class="receipt-line">
+          <span>Delivery Charge:</span>
+          <span id="receipt-delivery">$0.00</span>
+        </div>
+        <div class="receipt-line receipt-total">
+          <strong>Total Paid:</strong>
+          <strong id="receipt-total">$0.00</strong>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-large btn-full-width" id="order-success-done-btn">Continue Shopping</button>
+    </div>
+  </div>
+
+
+  <!-- ============================================== -->
+  <!-- AUTH MODAL (Login / Signup) -->
+  <!-- ============================================== -->
+  <div class="modal-overlay" id="auth-modal-overlay">
+    <div class="modal-card auth-modal" role="dialog" aria-modal="true">
+      <button class="modal-close-btn" id="auth-modal-close" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="auth-tabs">
+        <button class="auth-tab-btn active" id="auth-login-tab">Log In</button>
+        <button class="auth-tab-btn" id="auth-signup-tab">Sign Up</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form active">
+        <div class="form-group">
+          <label for="login-email">Email Address</label>
+          <input type="email" id="login-email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="login-pass">Password</label>
+          <input type="password" id="login-pass" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full-width btn-large">Log In</button>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="signup-form" class="auth-form">
+        <div class="form-group">
+          <label for="signup-name">Full Name</label>
+          <input type="text" id="signup-name" placeholder="Alex Morgan" required>
+        </div>
+        <div class="form-group">
+          <label for="signup-email">Email Address</label>
+          <input type="email" id="signup-email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="signup-pass">Password</label>
+          <input type="password" id="signup-pass" placeholder="At least 8 characters" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full-width btn-large">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
+
