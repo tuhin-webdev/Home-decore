@@ -1,41 +1,23 @@
 import React, { useState } from 'react';
 import { useFurniture } from '../context/FurnitureContext';
-import { ShoppingBag, Menu, X, Sparkles } from 'lucide-react';
+import { Heart, ShoppingBag, Menu, X, Sparkles } from 'lucide-react';
 
 export const Header = () => {
   const { totalItemsCount, openCart, navigateToHome, currentView } = useFurniture();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
-    <header className="site-header apple-glass-header">
+    <header className="site-header okaso-glass-header">
       <div className="header-container">
         
-        {/* Brand Logo: ecrafts bd */}
+        {/* Brand Logo */}
         <div className="brand-logo" onClick={navigateToHome} style={{ cursor: 'pointer' }}>
-          <div className="logo-icon-minimal">
-            <Sparkles size={20} />
-          </div>
-          <span className="logo-text-brand">ecrafts bd</span>
+          <span className="logo-text-bold">eCrafts BD</span>
         </div>
 
-        {/* Main Navigation */}
+        {/* Main Navigation (Image 1 reference) */}
         <nav className={`main-nav ${isMobileMenuOpen ? 'mobile-active' : ''}`}>
           <ul className="nav-links">
-            <li>
-              <a 
-                href="#hero" 
-                className={`nav-link ${currentView === 'home' ? 'active' : ''}`}
-                onClick={(e) => {
-                  if (currentView !== 'home') {
-                    e.preventDefault();
-                    navigateToHome();
-                  }
-                  setIsMobileMenuOpen(false);
-                }}
-              >
-                About
-              </a>
-            </li>
             <li>
               <a 
                 href="#collections" 
@@ -51,21 +33,39 @@ export const Header = () => {
                   setIsMobileMenuOpen(false);
                 }}
               >
-                Collections
+                Furniture
               </a>
             </li>
             <li>
               <a 
-                href="#services" 
+                href="#categories" 
                 className="nav-link"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
-                Consultations
+                Shop
               </a>
             </li>
             <li>
               <a 
-                href="#footer" 
+                href="#deals" 
+                className="nav-link"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                About Us
+              </a>
+            </li>
+            <li>
+              <a 
+                href="#blogs" 
+                className="nav-link"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Page
+              </a>
+            </li>
+            <li>
+              <a 
+                href="#faqs" 
                 className="nav-link"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
@@ -75,29 +75,24 @@ export const Header = () => {
           </ul>
         </nav>
 
-        {/* Header Actions */}
+        {/* Header Actions: Wishlist + Cart */}
         <div className="header-actions">
           
-          <a
-            href="#collections"
-            className="btn btn-book-pill"
-            onClick={(e) => {
-              if (currentView !== 'home') {
-                e.preventDefault();
-                navigateToHome();
-                setTimeout(() => {
-                  document.getElementById('collections')?.scrollIntoView({ behavior: 'smooth' });
-                }, 100);
-              }
+          <button
+            type="button"
+            className="header-icon-btn"
+            onClick={() => {
+              document.getElementById('collections')?.scrollIntoView({ behavior: 'smooth' });
             }}
+            aria-label="Wishlist"
           >
-            Order Now
-          </a>
+            <Heart size={20} />
+          </button>
 
           {/* Cart Trigger */}
           <button 
             type="button" 
-            className="cart-trigger-btn" 
+            className="header-icon-btn cart-btn-pill" 
             onClick={openCart} 
             aria-label="View shopping bag"
           >

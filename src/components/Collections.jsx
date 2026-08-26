@@ -1,29 +1,24 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useFurniture } from '../context/FurnitureContext';
 import { ProductCard } from './ProductCard';
 
 export const Collections = () => {
   const { products, activeCategory, setActiveCategory, searchQuery } = useFurniture();
+  const [activeTab, setActiveTab] = useState('all');
 
-  const categories = [
-    { id: 'all', label: 'All Pieces' },
-    { id: 'decor', label: 'Home Decor & Rugs' },
-    { id: 'couches', label: 'Couches' },
-    { id: 'chairs', label: 'Chairs' },
-    { id: 'tables', label: 'Tables' },
-    { id: 'lighting', label: 'Lighting' },
-    { id: 'outdoor', label: 'Outdoor' },
-    { id: 'custom', label: 'Custom' },
+  const tabs = [
+    { id: 'all', label: 'All Products' },
+    { id: 'latest', label: 'Latest Products' },
+    { id: 'bestseller', label: 'Best Sellers' },
+    { id: 'featured', label: 'Featured Products' },
   ];
 
-  // Filter products by category & search
+  // Filter products by tab & search
   const filteredProducts = products.filter((p) => {
-    const matchesCategory =
-      activeCategory === 'all'
-        ? true
-        : activeCategory === 'custom'
-        ? p.isCustom
-        : p.category === activeCategory;
+    let matchesTab = true;
+    if (activeTab === 'latest') matchesTab = p.badge === 'New Arrival' || p.badge === 'Trending';
+    else if (activeTab === 'bestseller') matchesTab = p.badge === 'Best Seller' || (p.reviews && p.reviews > 400);
+    else if (activeTab === 'featured') matchesTab = p.badge === 'Featured Luxury' || p.rating >= 4.9;
 
     const matchesSearch =
       searchQuery.trim() === ''
@@ -32,38 +27,36 @@ export const Collections = () => {
           p.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
           p.description.toLowerCase().includes(searchQuery.toLowerCase());
 
-    return matchesCategory && matchesSearch;
+    return matchesTab && matchesSearch;
   });
 
   return (
     <section className="collections-section" id="collections">
       <div className="section-container">
         
-        {/* Section Header */}
+        {/* Section Header matching Image 2 */}
         <div className="section-header">
+          <span className="sub-tag-green">— Our Products</span>
           <h2 className="section-title">
-            Our <span className="highlight-underline">Collections</span>
+            Our <span className="highlight-green">Products Collections</span>
           </h2>
-          <p className="section-subtitle">
-            Explore our curated selection of handcrafted luxury furniture, organic jute rugs, table mats, and ambient designer lighting.
-          </p>
 
-          {/* Category Filters */}
+          {/* Category Tabs */}
           <div className="category-filters">
-            {categories.map((cat) => (
+            {tabs.map((tab) => (
               <button
-                key={cat.id}
+                key={tab.id}
                 type="button"
-                className={`filter-pill ${activeCategory === cat.id ? 'active' : ''}`}
-                onClick={() => setActiveCategory(cat.id)}
+                className={`filter-pill ${activeTab === tab.id ? 'active-green-pill' : ''}`}
+                onClick={() => setActiveTab(tab.id)}
               >
-                {cat.label}
+                {tab.label}
               </button>
             ))}
           </div>
         </div>
 
-        {/* Product Cards Grid matching Image 1 */}
+        {/* Product Cards Grid matching Image 1 & 2 */}
         {filteredProducts.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '60px 0', color: 'var(--text-secondary)' }}>
             <p>No products found matching your selection.</p>
